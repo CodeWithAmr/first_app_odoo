@@ -1,0 +1,78 @@
+<odoo>
+     <record id="todo_task_view_list" model="ir.ui.view">
+            <field name="name">todo.task.list</field>
+            <field name="model">todo.task</field>
+            <field name="arch" type="xml">
+                <list string="tag">
+
+                            <field name="name" />
+                            <field name="assignee_id" />
+                            <field name="description" />
+                            <field name="due_date" />
+                            <field name="state" />
+
+
+                </list>
+           </field>
+    </record>
+
+
+
+     <record id="todo_task_view_form" model="ir.ui.view">
+            <field name="name">todo_task.form</field>
+            <field name="model">todo.task</field>
+            <field name="arch" type="xml">
+                <form string="Tag">
+                    <header>
+                     <field name="state" widget="statusbar"/>
+
+                        </header>
+                    <sheet>
+
+                     <group>
+                          <field name="name" />
+                            <field name="assignee_id" />
+                            <field name="description" />
+                            <field name="due_date" />
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+           </field>
+    </record>
+    <record id="todo_task_view_search" model="ir.ui.view">
+        <field name="name">todo.task.search</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+           <search>
+               <field name="name" />
+               <field name="assignee_id" />
+<separator/>
+               <filter name="filter_new" string="New" domain="[('state', '=', 'new')]"/>
+            <filter name="filter_in_progress" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+            <filter name="filter_completed" string="Completed" domain="[('state', '=', 'completed')]"/>
+
+            <separator/>
+<!--               <filter name="is_garden" string="With Garden" domain="[('garden','=',True)]"/>-->
+                <filter name="my_tasks" string="My Tasks" domain="[('assignee_id', '=', uid)]"/>
+               <filter name="due_date" string="Due Date" context="{'group_by':'due_date'}"/>
+
+
+           </search>
+        </field>
+    </record>
+
+  <record id="todo_task_action" model="ir.actions.act_window">
+    <field name="name">Todo Task</field>
+    <field name="res_model">todo.task</field>
+    <field name="view_mode">list,form</field> </record>
+
+<menuitem
+    id="todo_task_root_menu_item"
+    name="Tasks"
+    parent="all_task_menu"
+    action="todo_task_action"
+/>
+
+
+</odoo>
