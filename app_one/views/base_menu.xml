@@ -1,0 +1,20 @@
+<odoo>
+    <menuitem
+    id="estate_property_root_menu"
+    name ="Real Estate"
+    web_icon="app_one,static/description/icon.png"
+    />
+
+    <menuitem
+    id="properties_menu"
+    name ="Properties"
+    parent ="estate_property_root_menu"
+    />
+
+    <menuitem
+        id="configuration_menu"
+        name="Configuration"
+        parent="estate_property_root_menu"
+    />
+
+</odoo>

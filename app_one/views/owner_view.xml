@@ -1,0 +1,56 @@
+<odoo>
+    <record id="owner_view_list" model="ir.ui.view">
+            <field name="name">owner.list</field>
+            <field name="model">owner</field>
+            <field name="arch" type="xml">
+                <list string="Owner" class="owner_view_list">
+
+                            <field name="name" />
+                            <field name="estate_bedrooms" />
+                            <field name="state" />
+                            <field name="age" />
+
+                </list>
+           </field>
+    </record>
+
+     <record id="owner_view_form" model="ir.ui.view">
+            <field name="name">owner.form</field>
+            <field name="model">owner</field>
+            <field name="arch" type="xml">
+                <form string="Owner">
+                    <sheet>
+                        <header>
+
+                            <button name="action_sold" type="object" string="Change To Sold" invisible="state in ('sold','canceled')  " />
+                            <button name="action_canceled" type="object" string="Change To Canceled" invisible="state in ('sold','canceled')" />
+                            <field name="state" can_click="True" widget="statusbar" options="{'clickable': '1'}"  />
+                        </header>
+                     <group>
+                       <group>
+                            <field name="name" />
+                            <field name="age" />
+                            <field name="estate_bedrooms" />
+                        </group>
+                        <group>
+                            <field name="estate_property_ids" widget="many2many_tags" />
+                            <field name="tag_ids" widget="many2many_tags" />
+                        </group>
+                        </group>
+                    </sheet>
+                </form>
+           </field>
+    </record>
+
+    <record id="owner_action" model="ir.actions.act_window">
+        <field name="name">Owners</field>
+        <field name="res_model">owner</field>
+         <field name="view_mode">list,form</field>
+    </record>
+  <menuitem
+        id="owner_menu_item"
+        name="Owners"
+        action="owner_action"
+        parent="configuration_menu"
+        />
+</odoo>

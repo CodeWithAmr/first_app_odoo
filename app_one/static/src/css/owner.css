@@ -1,0 +1,8 @@
+
+.owner_view_list table thead > tr > th {
+    background-color: #0a66c2 !important;
+
+}
+.owner_view_list table thead > tr > th:nth-child(3){
+    width: 80px !important;
+}

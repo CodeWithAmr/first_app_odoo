@@ -1,0 +1,99 @@
+<odoo>
+
+<record id="estate_property_view_list" model="ir.ui.view">
+    <field name="name">estate.property.list</field>
+    <field name="model">estate.property</field>
+    <field name="arch" type="xml">
+        <list string="Properties">
+            <field name="name"/>
+            <field name="owner_id"/>
+            <field name="garden"/>
+            <field name="postcode" />
+            <field name="bedrooms"/>
+            <field name="bedrooms"/>
+            <field name="living_area"/>
+            <field name="expected_price"/>
+            <field name="selling_price"/>
+        </list> </field>
+</record>
+
+    <record id="estate_property_view_form" model="ir.ui.view">
+        <field name="name">estate.property.form</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <form string="Property" >
+                <sheet>
+                    <h1 >
+                        <field name="name" placeholder="Property Name"/>
+                    </h1>
+                    <group>
+                        <group string="Normal Data" >
+                            <field name="owner_id" />
+                            <field name="total_price" />
+                            <field name="postcode" invisible="not name"/>
+                            <field name="expected_price"/>
+                            <field name="selling_price"/>
+                        </group>
+                        <group string="External Data">
+                            <field name="bedrooms" />
+                            <field name="living_area"/>
+                            <field name="facades"/>
+                            <field name="garage"/>
+                            <field name="garden"/>
+                            <field name="garden_area" invisible="not garden"/>
+                            <field name="garden_orientation" invisible="not garden"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Rooms">
+                            <field name="room_ids">
+                                <list editable="bottom">
+                                <field name="name"/>
+                                <field name="number"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids"/>
+                <field name="activity_ids"/>
+                <field name="message_ids"/>
+            </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="estate_property_view_search" model="ir.ui.view">
+        <field name="name">estate.property.search</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+           <search>
+               <field name="postcode" />
+               <field name="garage" />
+
+               <filter name="is_garden" string="With Garden" domain="[('garden','=',True)]"/>
+               <filter name="group_garden" string="Garden" context="{'group_by':'garden'}"/>
+
+
+           </search>
+        </field>
+    </record>
+
+
+    <record id="estate_property_action" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">estate.property</field>
+         <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+      id="estate_property_menu_item"
+      action="estate_property_action"
+      parent="properties_menu"/>
+</odoo>
